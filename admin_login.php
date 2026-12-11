@@ -67,71 +67,73 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
           rel="stylesheet">
-
-    <style>
-        .form-control:focus {
-            box-shadow: none;
-            border-color: #dee2e6;
-        }
-    </style>
+    <link href="assets/css/style.css" rel="stylesheet">
 
 </head>
 
-<body>
+<body class="d-flex flex-column min-vh-100">
 
-<div class="container mt-5">
+<?php include "includes/navbar.php"; ?>
 
-    <h1 class="text-center">Admin Login</h1>
+<main class="container my-5">
 
-    <p class="text-center">
-        Login to manage BriefLine articles.
-    </p>
-
-    <div class="row justify-content-center mt-4">
+    <div class="row justify-content-center">
 
         <div class="col-md-5">
 
-            <form action="admin_login.php" method="POST">
+            <div class="auth-card shadow-sm p-4">
 
-                <label>Email</label>
+                <h1 class="h3 fw-bold text-center mb-1">Admin Login</h1>
 
-                <input type="email"
-                       name="email"
-                       class="form-control mb-3"
-                       placeholder="Enter admin email"
-                       required>
+                <p class="text-center text-secondary mb-4">
+                    Login to manage BriefLine articles.
+                </p>
 
-                <label>Password</label>
+                <form action="admin_login.php" method="POST">
 
-                <input type="password"
-                       name="password"
-                       class="form-control mb-3"
-                       placeholder="Enter admin password"
-                       required>
+                    <label class="form-label">Email</label>
 
-                <button type="submit" class="btn border rounded">
-                    Login
-                </button>
+                    <input type="email"
+                           name="email"
+                           class="form-control mb-3"
+                           placeholder="Enter admin email"
+                           required>
 
-            </form>
+                    <label class="form-label">Password</label>
 
-            <?php
-            if ($error != "") {
-                echo "<p class='text-center fw-bold mt-3'>"
-                     . htmlspecialchars($error)
-                     . "</p>";
-            }
-            ?>
+                    <input type="password"
+                           name="password"
+                           class="form-control mb-3"
+                           placeholder="Enter admin password"
+                           required>
 
-            <p class="text-center mt-3">
-                <a href="index.php">Back to Home</a>
-            </p>
+                    <button type="submit" class="btn btn-dark rounded-pill px-4 w-100">
+                        Login
+                    </button>
+
+                </form>
+
+                <?php
+                if ($error != "") {
+                    echo "<p class='text-center fw-bold text-danger mt-3 mb-0'>"
+                         . htmlspecialchars($error)
+                         . "</p>";
+                }
+                ?>
+
+                <p class="text-center mt-3 mb-0 small">
+                    <a href="index.php">Back to Home</a>
+                </p>
+
+            </div>
 
         </div>
 
     </div>
 
-</div>
+</main>
+
+<?php include "includes/footer.php"; ?>
 
 </body>
 

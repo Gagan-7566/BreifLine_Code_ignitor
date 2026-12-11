@@ -28,30 +28,39 @@ if (!$news) {
     <title>BriefLine - Article</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
           rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
 </head>
 
-<body>
-<div class="container mt-5">
+<body class="d-flex flex-column min-vh-100">
+<?php include "includes/navbar.php"; ?>
 
-    <a href="index.php" class="btn btn-outline-dark mb-4">
-        Back to Home
-    </a>
+<main class="container my-5">
 
-    <h1><?php echo htmlspecialchars($news["title"]); ?></h1>
+    <div class="auth-card shadow-sm p-4 p-md-5">
 
-    <p class="text-muted">
-        <?php echo htmlspecialchars($news["category"]); ?>
-        | <?php echo htmlspecialchars($news["created_at"]); ?>
-    </p>
+        <a href="index.php" class="btn btn-sm btn-outline-dark rounded-pill px-3 mb-4">
+            Back to Home
+        </a>
 
-    <p class="lead">
-        <?php echo htmlspecialchars($news["description"]); ?>
-    </p>
+        <h1 class="fw-bold"><?php echo htmlspecialchars($news["title"]); ?></h1>
 
-    <hr>
+        <p class="text-muted">
+            <?php echo htmlspecialchars($news["category"]); ?>
+            | <?php echo htmlspecialchars($news["created_at"]); ?>
+        </p>
 
-    <p><?php echo nl2br(htmlspecialchars($news["content"])); ?></p>
+        <p class="lead">
+            <?php echo htmlspecialchars($news["description"]); ?>
+        </p>
 
-</div>
+        <hr>
+
+        <p class="mb-0"><?php echo nl2br(htmlspecialchars($news["content"])); ?></p>
+
+    </div>
+
+</main>
+
+<?php include "includes/footer.php"; ?>
 </body>
 </html>

@@ -46,81 +46,82 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
           rel="stylesheet">
-
-    <style>
-        .form-control:focus {
-            box-shadow: none;
-            border-color: #dee2e6;
-            outline: none;
-        }
-    </style>
+    <link href="assets/css/style.css" rel="stylesheet">
 
 </head>
 
-<body>
+<body class="d-flex flex-column min-vh-100">
 
-<div class="container mt-5">
+<?php include "includes/navbar.php"; ?>
 
-    <h1 class="text-center">Sign Up</h1>
+<main class="container my-5">
 
-    <p class="text-center">
-        Create your BriefLine account.
-    </p>
-
-    <div class="row justify-content-center mt-4">
+    <div class="row justify-content-center">
 
         <div class="col-md-5">
 
-            <form action="signup.php" method="POST">
+            <div class="auth-card shadow-sm p-4">
 
-                <label>Name</label>
+                <h1 class="h3 fw-bold text-center mb-1">Sign Up</h1>
 
-                <input type="text"
-                       name="name"
-                       class="form-control mb-3"
-                       placeholder="Enter your name"
-                       required>
+                <p class="text-center text-secondary mb-4">
+                    Create your BriefLine account.
+                </p>
 
-                <label>Email</label>
+                <form action="signup.php" method="POST">
 
-                <input type="email"
-                       name="email"
-                       class="form-control mb-3"
-                       placeholder="Enter your email"
-                       required>
+                    <label class="form-label">Name</label>
 
-                <label>Password</label>
+                    <input type="text"
+                           name="name"
+                           class="form-control mb-3"
+                           placeholder="Enter your name"
+                           required>
 
-                <input type="password"
-                       name="password"
-                       class="form-control mb-3"
-                       placeholder="Enter password"
-                       required>
+                    <label class="form-label">Email</label>
 
-                <label>Confirm Password</label>
+                    <input type="email"
+                           name="email"
+                           class="form-control mb-3"
+                           placeholder="Enter your email"
+                           required>
 
-                <input type="password"
-                       name="confirm_password"
-                       class="form-control mb-3"
-                       placeholder="Confirm password"
-                       required>
+                    <label class="form-label">Password</label>
 
-                <button type="submit" class="btn border rounded">
-                    Sign Up
-                </button>
+                    <input type="password"
+                           name="password"
+                           class="form-control mb-3"
+                           placeholder="Enter password"
+                           required>
 
-            </form>
+                    <label class="form-label">Confirm Password</label>
 
-            <p class="mt-3">
-                Already have an account?
-                <a href="login.php">Login</a>
-            </p>
+                    <input type="password"
+                           name="confirm_password"
+                           class="form-control mb-3"
+                           placeholder="Confirm password"
+                           required>
+
+                    <button type="submit" class="btn btn-dark rounded-pill px-4 w-100">
+                        Sign Up
+                    </button>
+
+                </form>
+
+                <p class="mt-3 mb-0 text-center small">
+                    Already have an account?
+                    <a href="login.php">Login</a>
+                </p>
+
+            </div>
 
         </div>
 
     </div>
 
-</div>
+</main>
+
+<?php include "includes/footer.php"; ?>
 
 </body>
 
