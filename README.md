@@ -18,3 +18,6 @@ The application includes user authentication (sign up and login) along with an a
 - **Frontend:** HTML, Bootstrap 5
 - **Backend:** PHP
 - **Database:** MySQL
+
+## GitHub Repository
+https://github.com/Gagan-7566/BriefLine
